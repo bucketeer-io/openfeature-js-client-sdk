@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write # approve the bump PR
 
 jobs:
   bump:
@@ -137,16 +138,23 @@ jobs:
           git add package.json pnpm-lock.yaml
           git commit -m "build(deps): bump @bucketeer/js-client-sdk to v${VERSION}"
           git push origin "$BRANCH"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
       - name: Create PR and enable auto-merge
         if: steps.check.outputs.pr == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APPROVE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUSHED_SHA: ${{ steps.commit.outputs.sha }}
           VERSION: ${{ steps.ctx.outputs.version }}
           BRANCH: ${{ steps.ctx.outputs.branch }}
         run: |
-          read -r PR_URL PR_STATE < <(gh pr list --head "$BRANCH" --state all \
-            --json url,state --jq '.[0] | "\(.url) \(.state)"') || true
+          # Only consider PRs the App opened from this repository, so a fork PR
+          # reusing the branch name is never picked up.
+          read -r PR_URL PR_STATE < <(gh pr list --head "$BRANCH" --base main --state all \
+            --json url,state,author,isCrossRepository \
+            --jq '[.[] | select((.isCrossRepository | not) and .author.login == "app/bucketeer-release-bot")]
+              | .[0] | "\(.url) \(.state)"') || true
           if [[ "$PR_STATE" == "MERGED" ]]; then
             echo "$PR_URL is already merged."
             exit 0
@@ -161,3 +169,19 @@ jobs:
               --head "$BRANCH")
           fi
           gh pr merge "$PR_URL" --auto --squash
+          # The App opened the PR, so github-actions can provide the required
+          # approval, while the merge still runs as the App and triggers
+          # release-please on main. Only the commit this run generated is
+          # approved; a reused branch is left for manual review.
+          if [[ -z "$PUSHED_SHA" ]]; then
+            echo "Reused an existing branch; leaving $PR_URL for manual review."
+            exit 0
+          fi
+          HEAD_SHA=$(gh pr view "$PR_URL" --json headRefOid --jq .headRefOid)
+          if [[ "$HEAD_SHA" != "$PUSHED_SHA" ]]; then
+            echo "$PR_URL head ($HEAD_SHA) isn't the generated commit ($PUSHED_SHA); leaving it for manual review."
+            exit 0
+          fi
+          GH_TOKEN="$APPROVE_TOKEN" gh api -X POST "repos/${GITHUB_REPOSITORY}/pulls/${PR_URL##*/}/reviews" \
+            -f event=APPROVE -f commit_id="$PUSHED_SHA" \
+            -f body="Automated approval of the generated dependency bump." > /dev/null
