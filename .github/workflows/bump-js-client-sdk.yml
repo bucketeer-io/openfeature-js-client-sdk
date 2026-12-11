@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write # approve the bump PR
 
 jobs:
   bump:
@@ -142,6 +143,7 @@ jobs:
         if: steps.check.outputs.pr == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APPROVE_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ steps.ctx.outputs.version }}
           BRANCH: ${{ steps.ctx.outputs.branch }}
         run: |
@@ -161,3 +163,8 @@ jobs:
               --head "$BRANCH")
           fi
           gh pr merge "$PR_URL" --auto --squash
+          # The App opened the PR, so github-actions can provide the required
+          # approval. The merge itself still runs as the App, so release-please
+          # is triggered on main.
+          GH_TOKEN="$APPROVE_TOKEN" gh pr review "$PR_URL" --approve \
+            --body "Automated approval of the dependency bump."
