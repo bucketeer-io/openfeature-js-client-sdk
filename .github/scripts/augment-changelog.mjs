@@ -223,31 +223,28 @@ function renderNativeSection(native, fromVersion, toVersion, sections, config) {
 }
 
 function spliceIntoChangelog(changelog, augmentation) {
-  // Drop any existing sentinel block first so we always start from the
-  // release-please-generated baseline. This is what makes the workflow safe
-  // to re-run after release-please force-pushes.
-  const sentinelRegex = new RegExp(
-    `\\n*${escapeRegex(SENTINEL_START)}[\\s\\S]*?${escapeRegex(SENTINEL_END)}\\n*`,
-    'g',
-  )
-  let cleaned = changelog.replace(sentinelRegex, '\n')
-
   // Find the topmost `## ` heading (the new release).
-  const firstHeadingMatch = cleaned.match(/^## .+$/m)
+  const firstHeadingMatch = changelog.match(/^## .+$/m)
   if (!firstHeadingMatch) {
     throw new Error('Could not find a release heading (`## ...`) in CHANGELOG.md')
   }
-  const firstHeadingIdx = cleaned.indexOf(firstHeadingMatch[0])
-  const afterFirstHeading = firstHeadingIdx + firstHeadingMatch[0].length
+  const afterFirstHeading = firstHeadingMatch.index + firstHeadingMatch[0].length
 
   // Find the next `## ` heading (start of previous release).
   const nextHeadingRegex = /\n## /g
   nextHeadingRegex.lastIndex = afterFirstHeading
-  const nextMatch = nextHeadingRegex.exec(cleaned)
-  const insertionPoint = nextMatch ? nextMatch.index : cleaned.length
+  const nextMatch = nextHeadingRegex.exec(changelog)
+  const insertionPoint = nextMatch ? nextMatch.index : changelog.length
 
-  const before = cleaned.slice(0, insertionPoint).replace(/\s+$/, '')
-  const after = cleaned.slice(insertionPoint)
+  // Drop any existing sentinel block from the topmost release only, so we
+  // always start from the release-please-generated baseline (safe to re-run
+  // after release-please force-pushes) while previous releases keep theirs.
+  const sentinelRegex = new RegExp(
+    `\\n*${escapeRegex(SENTINEL_START)}[\\s\\S]*?${escapeRegex(SENTINEL_END)}\\n*`,
+    'g',
+  )
+  const before = changelog.slice(0, insertionPoint).replace(sentinelRegex, '\n').replace(/\s+$/, '')
+  const after = changelog.slice(insertionPoint)
 
   const block = [
     '',
