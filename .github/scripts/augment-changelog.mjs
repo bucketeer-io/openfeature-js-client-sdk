@@ -311,12 +311,12 @@ async function main() {
     }
 
     console.log(`[${native.name}] ${oldVersion} -> ${newVersion}, fetching release notes`)
+    // Fail instead of skipping so the release PR isn't left without notes.
     let releases
     try {
       releases = fetchReleasesBetween(native.repo, oldVersion, newVersion)
     } catch (err) {
-      console.warn(`[${native.name}] failed to fetch releases: ${err.message}`)
-      continue
+      throw new Error(`[${native.name}] failed to fetch releases: ${err.message}`)
     }
     if (releases.length === 0) {
       console.warn(`[${native.name}] no GitHub releases found in (${oldVersion}, ${newVersion}], skipping`)
