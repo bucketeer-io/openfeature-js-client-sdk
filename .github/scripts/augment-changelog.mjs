@@ -128,9 +128,16 @@ function parseReleaseBody(body) {
   let current = null
   for (const rawLine of lines) {
     const line = rawLine.replace(/\s+$/, '')
-    const heading = line.match(/^#{2,4}\s+(.+?)\s*$/)
+    const heading = line.match(/^(#{2,6})\s+(.+?)\s*$/)
     if (heading) {
-      const title = heading[1].trim()
+      // `####` and deeper only appear in a dependency's own "Dependency
+      // Changes" block, which the parent SDK reports separately, so their
+      // items are skipped until the next section heading.
+      if (heading[1].length >= 4) {
+        current = null
+        continue
+      }
+      const title = heading[2].trim()
       // Skip anchor headings like the version range header that release-please
       // sometimes emits at the top of a body (it does not for our setup, but
       // safe to ignore non-section ones if encountered).
