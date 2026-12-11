@@ -64,6 +64,8 @@ jobs:
         run: node .github/scripts/augment-changelog.mjs --base-ref "${{ steps.previous.outputs.tag }}"
 
       - name: Commit and push if changed
+        env:
+          HEAD_REF: ${{ github.head_ref }}
         run: |
           if [[ -z "$(git status --porcelain CHANGELOG.md)" ]]; then
             echo "No changes to CHANGELOG.md."
@@ -77,4 +79,4 @@ jobs:
           # cannot loop with itself. release-please pushes (using its PAT)
           # will retrigger this workflow, and the script's sentinels make
           # the augmentation re-apply cleanly.
-          git push origin "HEAD:${{ github.head_ref }}"
+          git push origin "HEAD:${HEAD_REF}"

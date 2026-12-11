@@ -55,6 +55,28 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # The JS SDK publish workflow dispatches this right after `npm publish`,
+      # before the registry metadata lists the new version. Package managers
+      # read the abbreviated document, which is cached separately from the full
+      # one, so both are checked.
+      - name: Wait for the version to be available on npm
+        if: steps.check.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.ctx.outputs.version }}
+        run: |
+          URL="https://registry.npmjs.org/@bucketeer%2fjs-client-sdk"
+          for attempt in $(seq 1 30); do
+            if curl -fsSL -H 'Accept: application/vnd.npm.install-v1+json' "$URL" | jq -e --arg v "$VERSION" '.versions[$v]' > /dev/null \
+              && curl -fsSL "$URL" | jq -e --arg v "$VERSION" '.versions[$v]' > /dev/null; then
+              echo "@bucketeer/js-client-sdk@${VERSION} is available on npm."
+              exit 0
+            fi
+            echo "Attempt ${attempt}/30: @bucketeer/js-client-sdk@${VERSION} not available yet, retrying in 20s..."
+            sleep 20
+          done
+          echo "@bucketeer/js-client-sdk@${VERSION} did not become available on npm within 10 minutes." >&2
+          exit 1
+
       - name: Bump package.json
         if: steps.check.outputs.skip != 'true'
         env:
