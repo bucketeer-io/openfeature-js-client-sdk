@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.7](https://github.com/bucketeer-io/openfeature-js-client-sdk/compare/v0.0.6...v0.0.7) (2026-12-11)
+
+
+### Build System
+
+* **deps:** bump @bucketeer/js-client-sdk to v2.8.0 ([#37](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/37)) ([4d0017d](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/4d0017d90a1afa13c1f2bc01aad9e30dab10fab2))
+
 ## [0.0.6](https://github.com/bucketeer-io/openfeature-js-client-sdk/compare/v0.0.5...v0.0.6) (2026-05-26)
 
 
