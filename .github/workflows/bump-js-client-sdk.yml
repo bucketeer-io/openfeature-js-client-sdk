@@ -47,7 +47,9 @@ jobs:
           INPUT_VERSION: ${{ github.event.inputs.version }}
         run: |
           VERSION="${INPUT_VERSION#v}"   # strip leading 'v' if present
-          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+          # Only stable releases are dispatched. Rejecting prereleases also keeps
+          # the `sort -V` comparison below consistent with SemVer.
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
             echo "Invalid version: '${INPUT_VERSION}'." >&2
             exit 1
           fi
@@ -55,10 +57,11 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
 
+      # Versions not newer than the current one are skipped so a delayed
+      # dispatch can't downgrade the dependency or reopen a superseded bump.
       # An existing branch means a previous run already pushed the bump, so
       # only the PR step runs (to recover from a failed PR creation or
-      # auto-merge). Versions not newer than the current one are skipped so a
-      # delayed dispatch can't downgrade the dependency.
+      # auto-merge).
       - name: Check current state
         id: check
         env:
@@ -67,14 +70,18 @@ jobs:
         run: |
           CURRENT="$(jq -r '.devDependencies["@bucketeer/js-client-sdk"] // ""' package.json | sed -E 's/^[~^]//')"
           echo "Current @bucketeer/js-client-sdk version: ${CURRENT:-none}"
-          if git ls-remote --heads origin "$BRANCH" | grep -q .; then
-            echo "Branch $BRANCH already exists, only ensuring its PR and auto-merge."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "pr=true" >> "$GITHUB_OUTPUT"
-          elif [[ "$VERSION" == "$CURRENT" || "$(printf '%s\n' "$CURRENT" "$VERSION" | sort -V | tail -n1)" != "$VERSION" ]]; then
+          if [[ "${VERSION%%.*}" != "${CURRENT%%.*}" ]]; then
+            echo "${VERSION} changes the major version from ${CURRENT}, which needs a manual migration." >&2
+            exit 1
+          fi
+          if [[ "$VERSION" == "$CURRENT" || "$(printf '%s\n' "$CURRENT" "$VERSION" | sort -V | tail -n1)" != "$VERSION" ]]; then
             echo "${VERSION} is not newer than ${CURRENT}, nothing to do."
             echo "skip=true" >> "$GITHUB_OUTPUT"
             echo "pr=false" >> "$GITHUB_OUTPUT"
+          elif git ls-remote --heads origin "$BRANCH" | grep -q .; then
+            echo "Branch $BRANCH already exists, only ensuring its PR and auto-merge."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "pr=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
             echo "pr=true" >> "$GITHUB_OUTPUT"
