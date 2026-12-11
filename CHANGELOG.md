@@ -7,6 +7,47 @@
 
 * **deps:** bump @bucketeer/js-client-sdk to v2.8.0 ([#37](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/37)) ([4d0017d](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/4d0017d90a1afa13c1f2bc01aad9e30dab10fab2))
 
+<!-- dependency-changes:start -->
+
+### JS Client SDK Changes
+
+This release also brings the following changes from the underlying JavaScript client SDK.
+
+#### JS Client SDK ([v2.6.1...v2.8.0](https://github.com/bucketeer-io/javascript-client-sdk/compare/v2.6.1...v2.8.0))
+
+##### Features
+
+* add the HOLDOUT evaluation reason ([javascript-client-sdk#366](https://github.com/bucketeer-io/javascript-client-sdk/issues/366))
+* export BKTException type and exception classes ([javascript-client-sdk#356](https://github.com/bucketeer-io/javascript-client-sdk/issues/356))
+* support SSE for update evaluation ([javascript-client-sdk#333](https://github.com/bucketeer-io/javascript-client-sdk/issues/333))
+
+##### Bug Fixes
+
+* catch errors from evaluation update listeners ([javascript-client-sdk#361](https://github.com/bucketeer-io/javascript-client-sdk/issues/361))
+* keep the client working when the evaluation storage fails ([javascript-client-sdk#359](https://github.com/bucketeer-io/javascript-client-sdk/issues/359))
+* start the stream or poller after the first fetch, like mobile SDKs ([javascript-client-sdk#364](https://github.com/bucketeer-io/javascript-client-sdk/issues/364))
+* **streaming:** give up on streams that only send a server error event ([javascript-client-sdk#362](https://github.com/bucketeer-io/javascript-client-sdk/issues/362))
+* **client:** clear evaluation update listeners on destroy ([javascript-client-sdk#338](https://github.com/bucketeer-io/javascript-client-sdk/issues/338))
+* keep userAttributesUpdated when a poll reply is skipped as stale ([javascript-client-sdk#352](https://github.com/bucketeer-io/javascript-client-sdk/issues/352))
+* **lifecycle:** close a destroy-during-init page-lifecycle race ([javascript-client-sdk#336](https://github.com/bucketeer-io/javascript-client-sdk/issues/336))
+* **scheduler:** stop event flush loop from resurrecting after stop() ([javascript-client-sdk#337](https://github.com/bucketeer-io/javascript-client-sdk/issues/337))
+* **streaming:** correct stream_evaluations endpoint path ([javascript-client-sdk#348](https://github.com/bucketeer-io/javascript-client-sdk/issues/348))
+* **streaming:** make polling fallback unconditional ([javascript-client-sdk#347](https://github.com/bucketeer-io/javascript-client-sdk/issues/347))
+* **streaming:** reclassify body-dependent 4xx statuses (400, 413, 422) ([javascript-client-sdk#343](https://github.com/bucketeer-io/javascript-client-sdk/issues/343))
+
+##### Miscellaneous
+
+* **example:** add polling/streaming mode toggle and status panel ([javascript-client-sdk#349](https://github.com/bucketeer-io/javascript-client-sdk/issues/349))
+* **example:** improve example app for more easy testing ([javascript-client-sdk#321](https://github.com/bucketeer-io/javascript-client-sdk/issues/321))
+
+##### Build System
+
+* **deps:** bump build-patch group to v7.3.7 [SECURITY] ([javascript-client-sdk#353](https://github.com/bucketeer-io/javascript-client-sdk/issues/353))
+* **deps:** bump build-patch ([javascript-client-sdk#344](https://github.com/bucketeer-io/javascript-client-sdk/issues/344))
+* **deps:** bump build-patch group to v7.3.5 [SECURITY] ([javascript-client-sdk#330](https://github.com/bucketeer-io/javascript-client-sdk/issues/330))
+
+<!-- dependency-changes:end -->
+
 ## [0.0.6](https://github.com/bucketeer-io/openfeature-js-client-sdk/compare/v0.0.5...v0.0.6) (2026-05-26)
 
 
