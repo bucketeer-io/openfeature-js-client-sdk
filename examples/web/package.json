@@ -9,7 +9,7 @@
     "@openfeature/web-sdk": "^1.4.1"
   },
   "devDependencies": {
-    "vite": "6.0.7",
+    "vite": "7.3.8",
     "typescript": "5.7.2"
   }
 }
