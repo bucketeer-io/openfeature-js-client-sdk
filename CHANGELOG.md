@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.8](https://github.com/bucketeer-io/openfeature-js-client-sdk/compare/v0.0.7...v0.0.8) (2026-12-15)
+
+
+### Build System
+
+* **deps:** bump vite to 7.3.8 and vitest to 3.2.7 [SECURITY] ([#41](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/41)) ([bee11ea](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/bee11eaae1aadf233326f2c8296a9178edb94782))
+
 ## [0.0.7](https://github.com/bucketeer-io/openfeature-js-client-sdk/compare/v0.0.6...v0.0.7) (2026-12-11)
 
 
