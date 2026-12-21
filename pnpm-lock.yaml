@@ -14,9 +14,11 @@ overrides:
   '@rollup/pluginutils>picomatch': 4.0.4
   anymatch>picomatch: 2.3.2
   jest-util>picomatch: 2.3.2
+  metro>ws: 7.5.14
   micromatch>picomatch: 2.3.2
   minimatch@5.1.6>brace-expansion: 2.1.6
   minimatch@9.0.5>brace-expansion: 2.1.6
+  react-devtools-core>ws: 7.5.14
   tinyglobby>picomatch: 4.0.4
   vite: ^7.3.8
   vite>picomatch: 4.0.4
@@ -5553,8 +5555,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@7.5.10:
-    resolution: {integrity: sha512-+dbF1tHwZpXcbOJdVOkzLDxZP1ailvSxM6ZweXTegylPny803bFhA+vqBYw4s31NSAk4S2Qz+AKXK9a4wkdjcQ==}
+  ws@7.5.14:
+    resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
     engines: {node: '>=8.3.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -10169,7 +10171,7 @@ snapshots:
       serialize-error: 2.1.0
       source-map: 0.5.7
       throat: 5.0.0
-      ws: 7.5.10
+      ws: 7.5.14
       yargs: 17.7.2
     transitivePeerDependencies:
       - bufferutil
@@ -10216,7 +10218,7 @@ snapshots:
       serialize-error: 2.1.0
       source-map: 0.5.7
       throat: 5.0.0
-      ws: 7.5.10
+      ws: 7.5.14
       yargs: 17.7.2
     transitivePeerDependencies:
       - bufferutil
@@ -10827,7 +10829,7 @@ snapshots:
   react-devtools-core@6.1.5:
     dependencies:
       shell-quote: 1.8.3
-      ws: 7.5.10
+      ws: 7.5.14
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -12039,7 +12041,7 @@ snapshots:
     dependencies:
       async-limiter: 1.0.1
 
-  ws@7.5.10: {}
+  ws@7.5.14: {}
 
   ws@8.18.2: {}
 
