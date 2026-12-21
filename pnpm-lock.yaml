@@ -10,7 +10,7 @@ overrides:
   '@expo/cli>node-forge': 1.4.1
   '@expo/cli>picomatch': 3.0.2
   '@expo/cli>tar': 7.5.24
-  '@expo/cli>undici': 6.24.0
+  '@expo/cli>undici': 6.29.1
   '@expo/cli>ws': 8.23.0
   '@expo/code-signing-certificates>node-forge': 1.4.1
   '@expo/metro-config>postcss': 8.5.18
@@ -41,7 +41,7 @@ overrides:
   vite>picomatch: 4.0.4
   vite>postcss: 8.5.18
   vitest>picomatch: 4.0.4
-  webdriver>undici: 6.24.0
+  webdriver>undici: 6.29.1
   webdriver>ws: 8.23.0
 
 importers:
@@ -5291,8 +5291,8 @@ packages:
   undici-types@7.16.0:
     resolution: {integrity: sha512-Zz+aZWSj8LE6zoxD+xrjh4VfkIG8Ya6LvYkZqtUQGJPZjYl53ypCaUwWqo7eI0x66KBGeRo+mlBEkMSeSZ38Nw==}
 
-  undici@6.24.0:
-    resolution: {integrity: sha512-lVLNosgqo5EkGqh5XUDhGfsMSoO8K0BAN0TyJLvwNRSl4xWGZlCVYsAIpa/OpA3TvmnM01GWcoKmc3ZWo5wKKA==}
+  undici@6.29.1:
+    resolution: {integrity: sha512-EvRlUt/QqAEvXdQeRMYUfwOQsfzpDztykrG2owGEE/rBOBoYv9uF39ZzsNDh4lTFHhTr2XOZjKkYgueD12ZmGA==}
     engines: {node: '>=18.17'}
 
   undici@7.10.0:
@@ -6618,7 +6618,7 @@ snapshots:
       structured-headers: 0.4.1
       tar: 7.5.24
       terminal-link: 2.1.1
-      undici: 6.24.0
+      undici: 6.29.1
       wrap-ansi: 7.0.0
       ws: 8.23.0
     optionalDependencies:
@@ -11715,7 +11715,7 @@ snapshots:
 
   undici-types@7.16.0: {}
 
-  undici@6.24.0: {}
+  undici@6.29.1: {}
 
   undici@7.10.0: {}
 
@@ -11900,7 +11900,7 @@ snapshots:
       '@wdio/types': 9.5.0
       '@wdio/utils': 9.5.0
       deepmerge-ts: 7.1.5
-      undici: 6.24.0
+      undici: 6.29.1
       ws: 8.23.0
     transitivePeerDependencies:
       - bare-buffer

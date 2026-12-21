@@ -104,7 +104,7 @@
       "@expo/cli>node-forge": "1.4.1",
       "@expo/cli>picomatch": "3.0.2",
       "@expo/cli>tar": "7.5.24",
-      "@expo/cli>undici": "6.24.0",
+      "@expo/cli>undici": "6.29.1",
       "@expo/cli>ws": "8.23.0",
       "@expo/code-signing-certificates>node-forge": "1.4.1",
       "@expo/metro-config>postcss": "8.5.18",
@@ -135,7 +135,7 @@
       "vite>picomatch": "4.0.4",
       "vite>postcss": "8.5.18",
       "vitest>picomatch": "4.0.4",
-      "webdriver>undici": "6.24.0",
+      "webdriver>undici": "6.29.1",
       "webdriver>ws": "8.23.0"
     }
   }
