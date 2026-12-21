@@ -122,7 +122,7 @@
       "minimatch@5.1.6>brace-expansion": "2.1.6",
       "minimatch@9.0.5>brace-expansion": "2.1.6",
       "mkdist>postcss": "8.5.18",
-      "react-devtools-core>shell-quote": "1.9.0",
+      "react-devtools-core>shell-quote": "1.11.0",
       "react-devtools-core>ws": "7.5.14",
       "react-native>ws": "6.2.7",
       "tinyglobby>picomatch": "4.0.4",
