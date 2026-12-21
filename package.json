@@ -99,7 +99,12 @@
   },
   "pnpm": {
     "overrides": {
-      "vite": "^7.3.8"
+      "@rollup/plugin-commonjs>picomatch": "4.0.4",
+      "@rollup/pluginutils>picomatch": "4.0.4",
+      "tinyglobby>picomatch": "4.0.4",
+      "vite": "^7.3.8",
+      "vite>picomatch": "4.0.4",
+      "vitest>picomatch": "4.0.4"
     }
   }
 }
