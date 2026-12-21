@@ -99,6 +99,7 @@
   },
   "pnpm": {
     "overrides": {
+      "@expo/cli>compression": "1.8.2",
       "@expo/cli>picomatch": "3.0.2",
       "@rollup/plugin-commonjs>picomatch": "4.0.4",
       "@rollup/pluginutils>picomatch": "4.0.4",
