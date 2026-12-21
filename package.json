@@ -101,6 +101,9 @@
     "overrides": {
       "@rollup/plugin-commonjs>picomatch": "4.0.4",
       "@rollup/pluginutils>picomatch": "4.0.4",
+      "anymatch>picomatch": "2.3.2",
+      "jest-util>picomatch": "2.3.2",
+      "micromatch>picomatch": "2.3.2",
       "tinyglobby>picomatch": "4.0.4",
       "vite": "^7.3.8",
       "vite>picomatch": "4.0.4",
