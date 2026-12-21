@@ -16,6 +16,7 @@ overrides:
   '@expo/code-signing-certificates>node-forge': 1.4.1
   '@expo/metro-config>browserslist': 4.28.7
   '@expo/metro-config>postcss': 8.5.18
+  '@expo/plist>@xmldom/xmldom': 0.8.15
   '@expo/spawn-async>cross-spawn': 7.1.1
   '@expo/xcpretty>js-yaml': 4.3.2
   '@istanbuljs/load-nyc-config>js-yaml': 3.15.2
@@ -39,6 +40,7 @@ overrides:
   minimatch@5.1.6>brace-expansion: 2.1.6
   minimatch@9.0.5>brace-expansion: 2.1.6
   mkdist>postcss: 8.5.18
+  plist>@xmldom/xmldom: 0.8.15
   postcss-colormin>browserslist: 4.28.7
   postcss-convert-values>browserslist: 4.28.7
   postcss-merge-rules>browserslist: 4.28.7
@@ -1939,10 +1941,9 @@ packages:
     resolution: {integrity: sha512-Lrom21pIdp60IiKznecJT6Za0GGeXxKikPyWHH5z9SY5TmuSoIhuG/bq40lfUjeSW7doiL1JEsFHbRbzt0bHYA==}
     engines: {node: '>=18.20.0'}
 
-  '@xmldom/xmldom@0.8.11':
-    resolution: {integrity: sha512-cQzWCtO6C8TQiYl1ruKNn2U6Ao4o4WBBcbL61yJl84x+j5sOWWFU9X7DpND8XZG3daDppSsigMdfAIl2upQBRw==}
+  '@xmldom/xmldom@0.8.15':
+    resolution: {integrity: sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA==}
     engines: {node: '>=10.0.0'}
-    deprecated: this version has critical issues, please update to the latest version
 
   '@zip.js/zip.js@2.7.62':
     resolution: {integrity: sha512-OaLvZ8j4gCkLn048ypkZu29KX30r8/OfFF2w4Jo5WXFr+J04J+lzJ5TKZBVgFXhlvSkqNFQdfnY1Q8TMTCyBVA==}
@@ -6797,7 +6798,7 @@ snapshots:
 
   '@expo/plist@0.4.8':
     dependencies:
-      '@xmldom/xmldom': 0.8.11
+      '@xmldom/xmldom': 0.8.15
       base64-js: 1.5.1
       xmlbuilder: 15.1.1
 
@@ -7697,7 +7698,7 @@ snapshots:
       - bare-buffer
       - supports-color
 
-  '@xmldom/xmldom@0.8.11': {}
+  '@xmldom/xmldom@0.8.15': {}
 
   '@zip.js/zip.js@2.7.62': {}
 
@@ -10567,7 +10568,7 @@ snapshots:
 
   plist@3.1.0:
     dependencies:
-      '@xmldom/xmldom': 0.8.11
+      '@xmldom/xmldom': 0.8.15
       base64-js: 1.5.1
       xmlbuilder: 15.1.1
 
