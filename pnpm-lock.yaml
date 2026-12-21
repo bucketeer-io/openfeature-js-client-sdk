@@ -7,10 +7,12 @@ settings:
 overrides:
   '@eslint/eslintrc>js-yaml': 4.3.2
   '@expo/cli>compression': 1.8.2
+  '@expo/cli>node-forge': 1.4.1
   '@expo/cli>picomatch': 3.0.2
   '@expo/cli>tar': 7.5.24
   '@expo/cli>undici': 6.24.0
   '@expo/cli>ws': 8.23.0
+  '@expo/code-signing-certificates>node-forge': 1.4.1
   '@expo/metro-config>postcss': 8.5.18
   '@expo/xcpretty>js-yaml': 4.3.2
   '@istanbuljs/load-nyc-config>js-yaml': 3.15.2
@@ -4099,8 +4101,8 @@ packages:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  node-forge@1.3.3:
-    resolution: {integrity: sha512-rLvcdSyRCyouf6jcOIPe/BgwG/d7hKjzMKOas33/pHEr6gbq18IK9zV7DiPvzsz0oBJPme6qr6H6kGZuI9/DZg==}
+  node-forge@1.4.1:
+    resolution: {integrity: sha512-w5/MfWaeMrpR/5ba6fZyAUTLSuE6aYz7H/3cYrqwZEmf5eQS3IaaLgJt4MBv7HglGFWmV22K8h4U18RJQmw/ow==}
     engines: {node: '>= 6.13.0'}
 
   node-int64@0.4.0:
@@ -6591,7 +6593,7 @@ snapshots:
       glob: 13.0.0
       lan-network: 0.1.7
       minimatch: 9.0.5
-      node-forge: 1.3.3
+      node-forge: 1.4.1
       npm-package-arg: 11.0.3
       ora: 3.4.0
       picomatch: 3.0.2
@@ -6626,7 +6628,7 @@ snapshots:
 
   '@expo/code-signing-certificates@0.0.5':
     dependencies:
-      node-forge: 1.3.3
+      node-forge: 1.4.1
       nullthrows: 1.1.1
 
   '@expo/config-plugins@54.0.3':
@@ -10338,7 +10340,7 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
-  node-forge@1.3.3: {}
+  node-forge@1.4.1: {}
 
   node-int64@0.4.0: {}
 
