@@ -27,6 +27,7 @@ overrides:
   autoprefixer>browserslist: 4.28.7
   caniuse-api>browserslist: 4.28.7
   core-js-compat>browserslist: 4.28.7
+  css-tree>source-map-js: 1.2.2
   cssnano-preset-default>browserslist: 4.28.7
   eslint>cross-spawn: 7.1.1
   foreground-child>cross-spawn: 7.1.1
@@ -45,6 +46,7 @@ overrides:
   postcss-minify-params>browserslist: 4.28.7
   postcss-normalize-unicode>browserslist: 4.28.7
   postcss-reduce-initial>browserslist: 4.28.7
+  postcss>source-map-js: 1.2.2
   react-devtools-core>shell-quote: 1.11.0
   react-devtools-core>ws: 7.5.14
   react-native>ws: 6.2.7
@@ -4932,8 +4934,8 @@ packages:
     resolution: {integrity: sha512-iF+tNDQla22geJdTyJB1wM/qrX9DMRwWrciEPwWLPRWAUEM8sQiyxgckLxWT1f7+9VabJS0jTGGr4QgBuvi6Ww==}
     engines: {node: '>= 10.0.0', npm: '>= 3.0.0'}
 
-  source-map-js@1.2.1:
-    resolution: {integrity: sha512-UXWMKhLOwVKb728IUtQPXxfYU+usdybtUrK/8uGE8CQMvrhOpwvzDBwj0QhSL7MQc7vIsISBG8VQ8+IDQxpfQA==}
+  source-map-js@1.2.2:
+    resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
     engines: {node: '>=0.10.0'}
 
   source-map-support@0.5.21:
@@ -8349,12 +8351,12 @@ snapshots:
   css-tree@2.2.1:
     dependencies:
       mdn-data: 2.0.28
-      source-map-js: 1.2.1
+      source-map-js: 1.2.2
 
   css-tree@2.3.1:
     dependencies:
       mdn-data: 2.0.30
-      source-map-js: 1.2.1
+      source-map-js: 1.2.2
 
   css-value@0.0.1: {}
 
@@ -10740,7 +10742,7 @@ snapshots:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
-      source-map-js: 1.2.1
+      source-map-js: 1.2.2
 
   prelude-ls@1.2.1: {}
 
@@ -11299,7 +11301,7 @@ snapshots:
       ip-address: 9.0.5
       smart-buffer: 4.2.0
 
-  source-map-js@1.2.1: {}
+  source-map-js@1.2.2: {}
 
   source-map-support@0.5.21:
     dependencies:
