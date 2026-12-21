@@ -105,6 +105,7 @@
       "@expo/cli>tar": "7.5.24",
       "@expo/cli>ws": "8.23.0",
       "@expo/xcpretty>js-yaml": "4.3.2",
+      "@istanbuljs/load-nyc-config>js-yaml": "3.15.2",
       "@rollup/plugin-commonjs>picomatch": "4.0.4",
       "@rollup/pluginutils>picomatch": "4.0.4",
       "@vitest/browser>ws": "8.23.0",
