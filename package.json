@@ -115,6 +115,7 @@
       "metro>ws": "7.5.14",
       "micromatch>picomatch": "2.3.2",
       "minimatch>@isaacs/brace-expansion": "5.0.1",
+      "minimatch@3.1.2>brace-expansion": "1.1.20",
       "minimatch@5.1.6>brace-expansion": "2.1.6",
       "minimatch@9.0.5>brace-expansion": "2.1.6",
       "react-devtools-core>shell-quote": "1.9.0",
