@@ -14,6 +14,7 @@ overrides:
   '@expo/metro-config>postcss': 8.5.18
   '@expo/xcpretty>js-yaml': 4.3.2
   '@istanbuljs/load-nyc-config>js-yaml': 3.15.2
+  '@react-native/dev-middleware>ws': 6.2.7
   '@rollup/plugin-commonjs>picomatch': 4.0.4
   '@rollup/pluginutils>picomatch': 4.0.4
   '@vitest/browser>ws': 8.23.0
@@ -29,6 +30,7 @@ overrides:
   mkdist>postcss: 8.5.18
   react-devtools-core>shell-quote: 1.9.0
   react-devtools-core>ws: 7.5.14
+  react-native>ws: 6.2.7
   tinyglobby>picomatch: 4.0.4
   vite: ^7.3.8
   vite>picomatch: 4.0.4
@@ -5553,8 +5555,8 @@ packages:
     resolution: {integrity: sha512-7KxauUdBmSdWnmpaGFg+ppNjKF8uNLry8LyzjauQDOVONfFLNKrKvQOxZ/VuTIcS/gge/YNahf5RIIQWTSarlg==}
     engines: {node: ^12.13.0 || ^14.15.0 || >=16.0.0}
 
-  ws@6.2.3:
-    resolution: {integrity: sha512-jmTjYU0j60B+vHey6TfR3Z7RD61z/hmxBS3VMSGIrroOWXQEneK1zNuotOUrGyBHQj0yrpsLHPWtigEFd13ndA==}
+  ws@6.2.7:
+    resolution: {integrity: sha512-Zf1UJBlTF9DUHCi6LG990YXwa3modcX6VsSQbZPzdp45f5aqSVmzMFJL+SliIpb4M719yQGYIw5D3CKYEmmB3g==}
     peerDependencies:
       bufferutil: ^4.0.1
       utf-8-validate: ^5.0.2
@@ -7105,7 +7107,7 @@ snapshots:
       nullthrows: 1.1.1
       open: 7.4.2
       serve-static: 1.16.2
-      ws: 6.2.3
+      ws: 6.2.7
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10908,7 +10910,7 @@ snapshots:
       semver: 7.7.2
       stacktrace-parser: 0.1.11
       whatwg-fetch: 3.6.20
-      ws: 6.2.3
+      ws: 6.2.7
       yargs: 17.7.2
     optionalDependencies:
       '@types/react': 19.1.17
@@ -10955,7 +10957,7 @@ snapshots:
       semver: 7.7.2
       stacktrace-parser: 0.1.11
       whatwg-fetch: 3.6.20
-      ws: 6.2.3
+      ws: 6.2.7
       yargs: 17.7.2
     optionalDependencies:
       '@types/react': 19.2.7
@@ -12040,7 +12042,7 @@ snapshots:
       imurmurhash: 0.1.4
       signal-exit: 3.0.7
 
-  ws@6.2.3:
+  ws@6.2.7:
     dependencies:
       async-limiter: 1.0.1
 
