@@ -8,13 +8,16 @@ overrides:
   '@babel/helper-compilation-targets>browserslist': 4.28.7
   '@eslint/eslintrc>js-yaml': 4.3.2
   '@expo/cli>compression': 1.8.2
+  '@expo/cli>minimatch': 9.0.7
   '@expo/cli>node-forge': 1.4.1
   '@expo/cli>picomatch': 3.0.2
   '@expo/cli>tar': 7.5.24
   '@expo/cli>undici': 6.29.1
   '@expo/cli>ws': 8.23.0
   '@expo/code-signing-certificates>node-forge': 1.4.1
+  '@expo/fingerprint>minimatch': 9.0.7
   '@expo/metro-config>browserslist': 4.28.7
+  '@expo/metro-config>minimatch': 9.0.7
   '@expo/metro-config>postcss': 8.5.18
   '@expo/spawn-async>cross-spawn': 7.1.1
   '@expo/xcpretty>js-yaml': 4.3.2
@@ -22,6 +25,7 @@ overrides:
   '@react-native/dev-middleware>ws': 6.2.7
   '@rollup/plugin-commonjs>picomatch': 4.0.4
   '@rollup/pluginutils>picomatch': 4.0.4
+  '@typescript-eslint/typescript-estree>minimatch': 9.0.7
   '@vitest/browser>ws': 8.23.0
   anymatch>picomatch: 2.3.2
   autoprefixer>browserslist: 4.28.7
@@ -30,6 +34,7 @@ overrides:
   cssnano-preset-default>browserslist: 4.28.7
   eslint>cross-spawn: 7.1.1
   foreground-child>cross-spawn: 7.1.1
+  glob@10.4.5>minimatch: 9.0.7
   glob@13.0.0>minimatch: 10.2.3
   jest-util>picomatch: 2.3.2
   metro>ws: 7.5.14
@@ -56,6 +61,7 @@ overrides:
   vitest>picomatch: 4.0.4
   webdriver>undici: 6.29.1
   webdriver>ws: 8.23.0
+  webdriverio>minimatch: 9.0.7
 
 importers:
 
@@ -4015,8 +4021,8 @@ packages:
     resolution: {integrity: sha512-lKwV/1brpG6mBUFHtb7NUmtABCb2WZZmm2wNiOA5hAb8VdCS4B3dtMWyvcoViccwAW/COERjXLt0zP1zXUN26g==}
     engines: {node: '>=10'}
 
-  minimatch@9.0.5:
-    resolution: {integrity: sha512-G6T0ZX48xgozx7587koeX9Ys2NYy6Gmv//P89sEte9V9whIapMNF4idKxnW2QtCcLiTWlb/wfCabAtAFWhhBow==}
+  minimatch@9.0.7:
+    resolution: {integrity: sha512-MOwgjc8tfrpn5QQEvjijjmDVtMw2oL88ugTevzxQnzRLm6l3fVEF2gzU0kYeYYKD8C66+IdGX6peJ4MyUlUnPg==}
     engines: {node: '>=16 || 14 >=14.17'}
 
   minimist@1.2.8:
@@ -6596,7 +6602,7 @@ snapshots:
       getenv: 2.0.0
       glob: 13.0.0
       lan-network: 0.1.7
-      minimatch: 9.0.5
+      minimatch: 9.0.7
       node-forge: 1.4.1
       npm-package-arg: 11.0.3
       ora: 3.4.0
@@ -6707,7 +6713,7 @@ snapshots:
       getenv: 2.0.0
       glob: 13.0.0
       ignore: 5.3.2
-      minimatch: 9.0.5
+      minimatch: 9.0.7
       p-limit: 3.1.0
       resolve-from: 5.0.0
       semver: 7.7.2
@@ -6752,7 +6758,7 @@ snapshots:
       hermes-parser: 0.29.1
       jsc-safe-url: 0.2.4
       lightningcss: 1.30.2
-      minimatch: 9.0.5
+      minimatch: 9.0.7
       postcss: 8.5.18
       resolve-from: 5.0.0
     optionalDependencies:
@@ -7506,7 +7512,7 @@ snapshots:
       debug: 4.4.1
       fast-glob: 3.3.3
       is-glob: 4.0.3
-      minimatch: 9.0.5
+      minimatch: 9.0.7
       semver: 7.7.2
       ts-api-utils: 2.1.0(typescript@5.8.3)
       typescript: 5.8.3
@@ -7520,7 +7526,7 @@ snapshots:
       '@typescript-eslint/types': 8.49.0
       '@typescript-eslint/visitor-keys': 8.49.0
       debug: 4.4.1
-      minimatch: 9.0.5
+      minimatch: 9.0.7
       semver: 7.7.2
       tinyglobby: 0.2.15
       ts-api-utils: 2.1.0(typescript@5.9.3)
@@ -9265,7 +9271,7 @@ snapshots:
     dependencies:
       foreground-child: 3.3.1
       jackspeak: 3.4.3
-      minimatch: 9.0.5
+      minimatch: 9.0.7
       minipass: 7.1.2
       package-json-from-dist: 1.0.1
       path-scurry: 1.11.1
@@ -10262,9 +10268,9 @@ snapshots:
     dependencies:
       brace-expansion: 2.1.6
 
-  minimatch@9.0.5:
+  minimatch@9.0.7:
     dependencies:
-      brace-expansion: 2.1.6
+      brace-expansion: 5.1.6
 
   minimist@1.2.8: {}
 
@@ -11916,7 +11922,7 @@ snapshots:
       jszip: 3.10.1
       lodash.clonedeep: 4.5.0
       lodash.zip: 4.2.0
-      minimatch: 9.0.5
+      minimatch: 9.0.7
       query-selector-shadow-dom: 1.0.1
       resq: 1.11.0
       rgb2hex: 0.2.5
