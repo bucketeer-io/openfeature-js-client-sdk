@@ -102,13 +102,16 @@
       "@babel/helper-compilation-targets>browserslist": "4.28.7",
       "@eslint/eslintrc>js-yaml": "4.3.2",
       "@expo/cli>compression": "1.8.2",
+      "@expo/cli>minimatch": "9.0.7",
       "@expo/cli>node-forge": "1.4.1",
       "@expo/cli>picomatch": "3.0.2",
       "@expo/cli>tar": "7.5.24",
       "@expo/cli>undici": "6.29.1",
       "@expo/cli>ws": "8.23.0",
       "@expo/code-signing-certificates>node-forge": "1.4.1",
+      "@expo/fingerprint>minimatch": "9.0.7",
       "@expo/metro-config>browserslist": "4.28.7",
+      "@expo/metro-config>minimatch": "9.0.7",
       "@expo/metro-config>postcss": "8.5.18",
       "@expo/spawn-async>cross-spawn": "7.1.1",
       "@expo/xcpretty>js-yaml": "4.3.2",
@@ -116,6 +119,7 @@
       "@react-native/dev-middleware>ws": "6.2.7",
       "@rollup/plugin-commonjs>picomatch": "4.0.4",
       "@rollup/pluginutils>picomatch": "4.0.4",
+      "@typescript-eslint/typescript-estree>minimatch": "9.0.7",
       "@vitest/browser>ws": "8.23.0",
       "anymatch>picomatch": "2.3.2",
       "autoprefixer>browserslist": "4.28.7",
@@ -125,6 +129,7 @@
       "cssnano-preset-default>browserslist": "4.28.7",
       "eslint>cross-spawn": "7.1.1",
       "foreground-child>cross-spawn": "7.1.1",
+      "glob@10.4.5>minimatch": "9.0.7",
       "glob@13.0.0>minimatch": "10.2.3",
       "jest-util>picomatch": "2.3.2",
       "metro>ws": "7.5.14",
@@ -151,7 +156,8 @@
       "vite>postcss": "8.5.18",
       "vitest>picomatch": "4.0.4",
       "webdriver>undici": "6.29.1",
-      "webdriver>ws": "8.23.0"
+      "webdriver>ws": "8.23.0",
+      "webdriverio>minimatch": "9.0.7"
     }
   }
 }
