@@ -103,9 +103,11 @@
       "@expo/cli>compression": "1.8.2",
       "@expo/cli>picomatch": "3.0.2",
       "@expo/cli>tar": "7.5.24",
+      "@expo/cli>ws": "8.23.0",
       "@expo/xcpretty>js-yaml": "4.3.2",
       "@rollup/plugin-commonjs>picomatch": "4.0.4",
       "@rollup/pluginutils>picomatch": "4.0.4",
+      "@vitest/browser>ws": "8.23.0",
       "anymatch>picomatch": "2.3.2",
       "jest-util>picomatch": "2.3.2",
       "metro>ws": "7.5.14",
@@ -117,7 +119,8 @@
       "tinyglobby>picomatch": "4.0.4",
       "vite": "^7.3.8",
       "vite>picomatch": "4.0.4",
-      "vitest>picomatch": "4.0.4"
+      "vitest>picomatch": "4.0.4",
+      "webdriver>ws": "8.23.0"
     }
   }
 }

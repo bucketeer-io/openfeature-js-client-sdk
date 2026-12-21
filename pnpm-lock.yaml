@@ -9,9 +9,11 @@ overrides:
   '@expo/cli>compression': 1.8.2
   '@expo/cli>picomatch': 3.0.2
   '@expo/cli>tar': 7.5.24
+  '@expo/cli>ws': 8.23.0
   '@expo/xcpretty>js-yaml': 4.3.2
   '@rollup/plugin-commonjs>picomatch': 4.0.4
   '@rollup/pluginutils>picomatch': 4.0.4
+  '@vitest/browser>ws': 8.23.0
   anymatch>picomatch: 2.3.2
   jest-util>picomatch: 2.3.2
   metro>ws: 7.5.14
@@ -24,6 +26,7 @@ overrides:
   vite: ^7.3.8
   vite>picomatch: 4.0.4
   vitest>picomatch: 4.0.4
+  webdriver>ws: 8.23.0
 
 importers:
 
@@ -5568,8 +5571,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.18.2:
-    resolution: {integrity: sha512-DMricUmwGZUVr++AEAe2uiVM7UoO9MAVZMDu05UQOaUII0lp+zOzLLU4Xqh/JvTqklB1T4uELaaPBKyjE1r4fQ==}
+  ws@8.23.0:
+    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6605,7 +6608,7 @@ snapshots:
       terminal-link: 2.1.1
       undici: 6.21.3
       wrap-ansi: 7.0.0
-      ws: 8.18.2
+      ws: 8.23.0
     optionalDependencies:
       react-native: 0.81.5(@babel/core@7.28.5)(@types/react@19.1.17)(react@19.1.0)
     transitivePeerDependencies:
@@ -7588,7 +7591,7 @@ snapshots:
       sirv: 3.0.1
       tinyrainbow: 2.0.0
       vitest: 3.2.7(@types/node@22.13.9)(@vitest/browser@3.2.7)(happy-dom@17.1.9)(jiti@2.4.2)(lightningcss@1.30.2)(terser@5.44.1)(yaml@2.8.2)
-      ws: 8.18.2
+      ws: 8.23.0
     optionalDependencies:
       webdriverio: 9.5.1
     transitivePeerDependencies:
@@ -11892,7 +11895,7 @@ snapshots:
       '@wdio/utils': 9.5.0
       deepmerge-ts: 7.1.5
       undici: 6.21.3
-      ws: 8.18.2
+      ws: 8.23.0
     transitivePeerDependencies:
       - bare-buffer
       - bufferutil
@@ -12044,7 +12047,7 @@ snapshots:
 
   ws@7.5.14: {}
 
-  ws@8.18.2: {}
+  ws@8.23.0: {}
 
   xcode@3.0.1:
     dependencies:
