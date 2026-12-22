@@ -16,7 +16,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: bucketeer-io/bucketeer/.github/actions/security-auto-merge@060d6fa3de0cabc7f65e4be37bd02360e7590f4b
+      - uses: bucketeer-io/bucketeer/.github/actions/security-auto-merge@b259a7749ac5a25ea79358f5bc2eb942eddab009
         with:
           app-client-id: ${{ secrets.RELEASE_BOT_APP_ID }}
           app-private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
