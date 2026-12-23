@@ -18,6 +18,6 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - uses: bucketeer-io/bucketeer/.github/actions/security-notify@b259a7749ac5a25ea79358f5bc2eb942eddab009
+      - uses: bucketeer-io/bucketeer/.github/actions/security-notify@d1e7d64c9180cfbc39a6fcd956726380504e2b79
         with:
           slack-webhook-url: ${{ secrets.SLACK_WEBHOOK_URL_DEV_OPS_CI }}
