@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.0.8](https://github.com/bucketeer-io/openfeature-js-client-sdk/compare/v0.0.7...v0.0.8) (2026-12-26)
+
+
+### Miscellaneous
+
+* **examples:** remove stale React Native package-lock.json ([#82](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/82)) ([6d69f86](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/6d69f866574d83b386388e608e2501ac80600ad5))
+
+
+### Build System
+
+* **deps:** bump @isaacs/brace-expansion from 5.0.0 to 5.0.1 ([#51](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/51)) ([fa31b72](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/fa31b72d5dcdfc135f7b64e95630e42f7eab4527))
+* **deps:** bump @xmldom/xmldom from 0.8.11 to 0.8.15 ([#45](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/45)) ([da611dc](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/da611dcc509235f22dd77de6f8546b9a26ad639f))
+* **deps:** bump brace-expansion from 1.1.12 to 1.1.20 ([#46](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/46)) ([51b10ed](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/51b10eda04dfdb6742d36a2a5bf33b55d547259c))
+* **deps:** bump brace-expansion from 2.0.2 to 2.1.6 ([#60](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/60)) ([5e24726](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/5e24726a9b7f0296858a2ed28caa8dc380398d90))
+* **deps:** bump browserslist from 4.25.0 to 4.28.7 ([#61](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/61)) ([c3be1d7](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/c3be1d7ba3d4d478f7ccdbc0f66e814512de7c81))
+* **deps:** bump compression from 1.8.1 to 1.8.2 ([#47](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/47)) ([15a1ec8](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/15a1ec8f6928198f6e2d572cfcbf58f3b898214d))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.1 ([#62](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/62)) ([67ed20c](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/67ed20c80be491e591d1aa3cbbbd57e02d97bbe8))
+* **deps:** bump js-yaml from 3.14.2 to 3.15.2 ([#63](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/63)) ([20f3e81](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/20f3e816fa0d9b0693d68135310b942072656d6e))
+* **deps:** bump js-yaml from 4.1.0 to 4.3.2 ([#64](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/64)) ([183b9b4](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/183b9b48a72785a895d6b3913ccba3ee1f0fd0f3))
+* **deps:** bump minimatch from 10.1.1 to 10.2.3 ([#65](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/65)) ([c4987fe](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/c4987fe68797551c67c5a6db7e4d772122cf4145))
+* **deps:** bump minimatch from 3.1.2 to 3.1.4 ([#48](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/48)) ([c0be277](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/c0be2778892046af00138a319c8274121c93302e))
+* **deps:** bump minimatch from 9.0.5 to 9.0.7 ([#52](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/52)) ([07452bc](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/07452bc06b3b33daa0e4c9d6286023f59b350095))
+* **deps:** bump node-forge from 1.3.3 to 1.4.1 ([#66](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/66)) ([a4c9b76](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/a4c9b76768cc631eba36398b77966abcc288db52))
+* **deps:** bump picomatch from 2.3.1 to 2.3.2 ([#53](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/53)) ([66ffdbb](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/66ffdbb7ef95f482ea930fa473ddf3d6f1b4f57b))
+* **deps:** bump picomatch from 3.0.1 to 3.0.2 ([#54](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/54)) ([501e8ee](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/501e8ee1840a216ad31a47efbd8bec60fb7fbdcb))
+* **deps:** bump picomatch from 4.0.3 to 4.0.4 ([#55](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/55)) ([dc9f9f8](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/dc9f9f87ecea1e82510837239e23851900f73e87))
+* **deps:** bump plist from 3.1.0 to 5.2.2 ([#74](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/74)) ([8d375b9](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/8d375b93b8d5104dd6e7940563ee6a11639a1975))
+* **deps:** bump postcss from 8.4.49 to 8.5.18 ([#67](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/67)) ([3ebce29](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/3ebce29102caa4bff120590af9a0996ecb7156b7))
+* **deps:** bump shell-quote from 1.8.3 to 1.9.0 ([#68](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/68)) ([db3a762](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/db3a76227a2fabd3311a304fa3dad9ae4cadcb67))
+* **deps:** bump shell-quote from 1.9.0 to 1.11.0 ([#71](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/71)) ([1d52e2d](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/1d52e2d6f23c27226ed3cedaeb482e72a2505988))
+* **deps:** bump source-map-js from 1.2.1 to 1.2.2 ([#56](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/56)) ([3cef706](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/3cef706afb15f75988e89cc9210360775087dff3))
+* **deps:** bump tar from 7.5.2 to 7.5.24 ([#57](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/57)) ([284a07b](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/284a07b2bbb3a9687b2dd692a004a9d414f2a438))
+* **deps:** bump undici from 6.21.3 to 6.24.0 ([#69](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/69)) ([ff7d59f](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/ff7d59f7a3b9b7e7285b5b44f14db976d67045cb))
+* **deps:** bump undici from 6.24.0 to 6.29.1 ([#72](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/72)) ([5e146f1](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/5e146f13f9671eef088bcce371826f9f3d2fb294))
+* **deps:** bump vite to 7.3.8 and vitest to 3.2.7 [SECURITY] ([#41](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/41)) ([bee11ea](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/bee11eaae1aadf233326f2c8296a9178edb94782))
+* **deps:** bump ws from 6.2.3 to 6.2.7 ([#58](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/58)) ([a82f143](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/a82f143002749d38fd7be898e26a4df9858a6758))
+* **deps:** bump ws from 7.5.10 to 7.5.14 ([#59](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/59)) ([970ee8e](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/970ee8e87e725c564804614d1330972c932330dc))
+* **deps:** bump ws from 8.18.2 to 8.23.0 ([#70](https://github.com/bucketeer-io/openfeature-js-client-sdk/issues/70)) ([2101530](https://github.com/bucketeer-io/openfeature-js-client-sdk/commit/2101530998bc9024e1f8c8e473989ff18a5974ec))
+
 ## [0.0.7](https://github.com/bucketeer-io/openfeature-js-client-sdk/compare/v0.0.6...v0.0.7) (2026-12-11)
 
 
