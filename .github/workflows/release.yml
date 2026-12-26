@@ -13,6 +13,10 @@ jobs:
       pull-requests: write
     name: Release Please
     runs-on: ubuntu-latest
+    # The release bot key is only readable from main and v* tags.
+    environment:
+      name: release-bot
+      deployment: false
     steps:
       - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
         id: app-token
@@ -28,7 +32,7 @@ jobs:
 
       # release-please builds the GitHub Release body from the release PR notes,
       # not from CHANGELOG.md, so the "JS Client SDK Changes" block added by the
-      # augment-changelog workflow never reaches the published release. Re-sync
+      # augment_changelog job never reaches the published release. Re-sync
       # the release body from the (already augmented) CHANGELOG.md in the current ref.
       - name: Checkout
         if: ${{ steps.release.outputs.release_created == 'true' }}
@@ -48,3 +52,101 @@ jobs:
         run: |
           node .github/scripts/changelog-section.mjs --tag "${TAG_NAME}" > release-notes.md
           gh release edit "${TAG_NAME}" --notes-file release-notes.md
+
+  # Adds the JS Client SDK release notes to CHANGELOG.md in the open release PR.
+  # It runs here, not on the pull request, because the release bot key is only
+  # readable from main. The scripts and their config come from main as well; the
+  # release branch is only data.
+  #
+  # The script is idempotent (uses <!-- dependency-changes:start/end --> sentinel
+  # HTML comments), so it can run again after release-please force-pushes.
+  augment_changelog:
+    needs: release_please
+    name: Augment CHANGELOG
+    runs-on: ubuntu-latest
+    environment:
+      name: release-bot
+      deployment: false
+    permissions:
+      contents: read
+      pull-requests: read
+    concurrency:
+      group: augment-changelog
+      cancel-in-progress: true
+    steps:
+      - name: Find the open release PR
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base main --limit 100 \
+            --json headRefName,isCrossRepository,author \
+            --jq '[.[] | select((.isCrossRepository | not)
+              and .author.login == "app/bucketeer-release-bot"
+              and (.headRefName | startswith("release-please--")))] | .[0].headRefName // ""')"
+          echo "Release branch: ${BRANCH:-none}"
+          echo "branch=${BRANCH}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout main
+        if: ${{ steps.pr.outputs.branch != '' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: main
+          persist-credentials: false
+
+      - name: Checkout the release branch
+        if: ${{ steps.pr.outputs.branch != '' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.pr.outputs.branch }}
+          path: release
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node.js
+        if: ${{ steps.pr.outputs.branch != '' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "20"
+
+      # The PR that bumps js-client-sdk lands on main before release-please opens
+      # the release PR, so main would show no difference. Compare with the
+      # previous release tag instead.
+      - name: Augment CHANGELOG.md with JS Client SDK changes
+        if: ${{ steps.pr.outputs.branch != '' }}
+        id: augment
+        working-directory: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PREV_TAG="$(git describe --tags --abbrev=0 origin/main)"
+          echo "Previous release tag: ${PREV_TAG}"
+          node ../main/.github/scripts/augment-changelog.mjs \
+            --config ../main/.github/dependency-changelog.config.json \
+            --base-ref "${PREV_TAG}"
+          if [[ -n "$(git status --porcelain CHANGELOG.md)" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushing with the App token (not GITHUB_TOKEN) makes the commit trigger
+      # the PR checks.
+      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        if: ${{ steps.augment.outputs.changed == 'true' }}
+        id: app-token
+        with:
+          client-id: ${{ secrets.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Commit and push
+        if: ${{ steps.augment.outputs.changed == 'true' }}
+        working-directory: release
+        env:
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          BRANCH: ${{ steps.pr.outputs.branch }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CHANGELOG.md
+          git commit -m "docs(changelog): augment with JS Client SDK release notes"
+          git push "https://x-access-token:${APP_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${BRANCH}"
