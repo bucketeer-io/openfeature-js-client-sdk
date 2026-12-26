@@ -18,6 +18,10 @@ permissions:
 jobs:
   bump:
     runs-on: ubuntu-latest
+    # The release bot key is only readable from main and v* tags.
+    environment:
+      name: release-bot
+      deployment: false
     steps:
       # Pushing and opening the PR with the App token (not GITHUB_TOKEN) makes
       # the PR checks run on the bump.
