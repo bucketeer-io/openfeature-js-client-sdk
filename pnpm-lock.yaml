@@ -11,12 +11,12 @@ overrides:
   '@eslint/eslintrc>minimatch': 3.1.4
   '@expo/cli>compression': 1.8.2
   '@expo/cli>minimatch': 9.0.7
-  '@expo/cli>node-forge': 1.4.6
+  '@expo/cli>node-forge': 1.5.0
   '@expo/cli>picomatch': 3.0.2
   '@expo/cli>tar': 7.5.24
   '@expo/cli>undici': 6.29.1
   '@expo/cli>ws': 8.23.0
-  '@expo/code-signing-certificates>node-forge': 1.4.6
+  '@expo/code-signing-certificates>node-forge': 1.5.0
   '@expo/fingerprint>minimatch': 9.0.7
   '@expo/metro-config>browserslist': 4.28.7
   '@expo/metro-config>minimatch': 9.0.7
@@ -4132,8 +4132,8 @@ packages:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  node-forge@1.4.6:
-    resolution: {integrity: sha512-TfSckJ2cQVc0278DYavJwgd0CZPs7RJQa+2C4djhAgfkw7WFUnSN6XxappCOylq55VBJKKI+7sHM5IdolkXjDg==}
+  node-forge@1.5.0:
+    resolution: {integrity: sha512-tgu4P1sZf7VLoFb6MYApMTG1R2wEItBN7GFtY180fgwO7ePGH7yIzRK97YsRiRJJZZTwEFOHnz+naCvz8DJgMQ==}
     engines: {node: '>= 6.13.0'}
 
   node-int64@0.4.0:
@@ -6616,7 +6616,7 @@ snapshots:
       glob: 13.0.0
       lan-network: 0.1.7
       minimatch: 9.0.7
-      node-forge: 1.4.6
+      node-forge: 1.5.0
       npm-package-arg: 11.0.3
       ora: 3.4.0
       picomatch: 3.0.2
@@ -6651,7 +6651,7 @@ snapshots:
 
   '@expo/code-signing-certificates@0.0.5':
     dependencies:
-      node-forge: 1.4.6
+      node-forge: 1.5.0
       nullthrows: 1.1.1
 
   '@expo/config-plugins@54.0.3':
@@ -10358,7 +10358,7 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
-  node-forge@1.4.6: {}
+  node-forge@1.5.0: {}
 
   node-int64@0.4.0: {}
 
