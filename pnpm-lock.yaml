@@ -25,7 +25,7 @@ overrides:
   '@expo/spawn-async>cross-spawn': 7.1.1
   '@expo/xcpretty>js-yaml': 4.3.2
   '@istanbuljs/load-nyc-config>js-yaml': 3.15.3
-  '@react-native/dev-middleware>ws': 6.2.7
+  '@react-native/dev-middleware>ws': 6.2.9
   '@rollup/plugin-commonjs>picomatch': 4.0.4
   '@rollup/pluginutils>picomatch': 4.0.4
   '@typescript-eslint/typescript-estree>minimatch': 9.0.7
@@ -60,7 +60,7 @@ overrides:
   postcss>source-map-js: 1.2.2
   react-devtools-core>shell-quote: 1.11.0
   react-devtools-core>ws: 7.5.16
-  react-native>ws: 6.2.7
+  react-native>ws: 6.2.9
   simple-plist>plist: 5.2.2
   stylehacks>browserslist: 4.28.7
   test-exclude>minimatch: 3.1.4
@@ -5580,8 +5580,8 @@ packages:
     resolution: {integrity: sha512-7KxauUdBmSdWnmpaGFg+ppNjKF8uNLry8LyzjauQDOVONfFLNKrKvQOxZ/VuTIcS/gge/YNahf5RIIQWTSarlg==}
     engines: {node: ^12.13.0 || ^14.15.0 || >=16.0.0}
 
-  ws@6.2.7:
-    resolution: {integrity: sha512-Zf1UJBlTF9DUHCi6LG990YXwa3modcX6VsSQbZPzdp45f5aqSVmzMFJL+SliIpb4M719yQGYIw5D3CKYEmmB3g==}
+  ws@6.2.9:
+    resolution: {integrity: sha512-sicGBybJUapuqelKk7Y2LOEFUFYgDXBnEZYmHzXTTCLrrCnBrKBPOs7RflQOG4aHEh31Anf9C81XJLG4tdETpQ==}
     peerDependencies:
       bufferutil: ^4.0.1
       utf-8-validate: ^5.0.2
@@ -7132,7 +7132,7 @@ snapshots:
       nullthrows: 1.1.1
       open: 7.4.2
       serve-static: 1.16.2
-      ws: 6.2.7
+      ws: 6.2.9
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -10927,7 +10927,7 @@ snapshots:
       semver: 7.7.2
       stacktrace-parser: 0.1.11
       whatwg-fetch: 3.6.20
-      ws: 6.2.7
+      ws: 6.2.9
       yargs: 17.7.2
     optionalDependencies:
       '@types/react': 19.1.17
@@ -10974,7 +10974,7 @@ snapshots:
       semver: 7.7.2
       stacktrace-parser: 0.1.11
       whatwg-fetch: 3.6.20
-      ws: 6.2.7
+      ws: 6.2.9
       yargs: 17.7.2
     optionalDependencies:
       '@types/react': 19.2.7
@@ -12053,7 +12053,7 @@ snapshots:
       imurmurhash: 0.1.4
       signal-exit: 3.0.7
 
-  ws@6.2.7:
+  ws@6.2.9:
     dependencies:
       async-limiter: 1.0.1
 
