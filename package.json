@@ -109,7 +109,7 @@
       "@expo/cli>picomatch": "3.0.2",
       "@expo/cli>tar": "7.5.24",
       "@expo/cli>undici": "6.29.1",
-      "@expo/cli>ws": "8.23.0",
+      "@expo/cli>ws": "8.23.4",
       "@expo/code-signing-certificates>node-forge": "1.5.0",
       "@expo/fingerprint>minimatch": "9.0.7",
       "@expo/metro-config>browserslist": "4.28.7",
@@ -123,7 +123,7 @@
       "@rollup/plugin-commonjs>picomatch": "4.0.4",
       "@rollup/pluginutils>picomatch": "4.0.4",
       "@typescript-eslint/typescript-estree>minimatch": "9.0.7",
-      "@vitest/browser>ws": "8.23.0",
+      "@vitest/browser>ws": "8.23.4",
       "anymatch>picomatch": "2.3.2",
       "autoprefixer>browserslist": "4.28.7",
       "caniuse-api>browserslist": "4.28.7",
@@ -164,7 +164,7 @@
       "vite>postcss": "8.5.18",
       "vitest>picomatch": "4.0.4",
       "webdriver>undici": "6.29.1",
-      "webdriver>ws": "8.23.0",
+      "webdriver>ws": "8.23.4",
       "webdriverio>minimatch": "9.0.7"
     }
   }
