@@ -15,7 +15,7 @@ overrides:
   '@expo/cli>picomatch': 3.0.2
   '@expo/cli>tar': 7.5.24
   '@expo/cli>undici': 6.29.1
-  '@expo/cli>ws': 8.23.0
+  '@expo/cli>ws': 8.23.4
   '@expo/code-signing-certificates>node-forge': 1.5.0
   '@expo/fingerprint>minimatch': 9.0.7
   '@expo/metro-config>browserslist': 4.28.7
@@ -29,7 +29,7 @@ overrides:
   '@rollup/plugin-commonjs>picomatch': 4.0.4
   '@rollup/pluginutils>picomatch': 4.0.4
   '@typescript-eslint/typescript-estree>minimatch': 9.0.7
-  '@vitest/browser>ws': 8.23.0
+  '@vitest/browser>ws': 8.23.4
   anymatch>picomatch: 2.3.2
   autoprefixer>browserslist: 4.28.7
   caniuse-api>browserslist: 4.28.7
@@ -70,7 +70,7 @@ overrides:
   vite>postcss: 8.5.18
   vitest>picomatch: 4.0.4
   webdriver>undici: 6.29.1
-  webdriver>ws: 8.23.0
+  webdriver>ws: 8.23.4
   webdriverio>minimatch: 9.0.7
 
 importers:
@@ -5603,8 +5603,8 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.4:
+    resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6640,7 +6640,7 @@ snapshots:
       terminal-link: 2.1.1
       undici: 6.29.1
       wrap-ansi: 7.0.0
-      ws: 8.23.0
+      ws: 8.23.4
     optionalDependencies:
       react-native: 0.81.5(@babel/core@7.28.5)(@types/react@19.1.17)(react@19.1.0)
     transitivePeerDependencies:
@@ -7617,7 +7617,7 @@ snapshots:
       sirv: 3.0.1
       tinyrainbow: 2.0.0
       vitest: 3.2.7(@types/node@22.13.9)(@vitest/browser@3.2.7)(happy-dom@17.1.9)(jiti@2.4.2)(lightningcss@1.30.2)(terser@5.44.1)(yaml@2.8.2)
-      ws: 8.23.0
+      ws: 8.23.4
     optionalDependencies:
       webdriverio: 9.5.1
     transitivePeerDependencies:
@@ -11907,7 +11907,7 @@ snapshots:
       '@wdio/utils': 9.5.0
       deepmerge-ts: 7.1.5
       undici: 6.29.1
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bare-buffer
       - bufferutil
@@ -12059,7 +12059,7 @@ snapshots:
 
   ws@7.5.16: {}
 
-  ws@8.23.0: {}
+  ws@8.23.4: {}
 
   xcode@3.0.1:
     dependencies:
