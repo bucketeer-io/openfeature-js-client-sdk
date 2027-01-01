@@ -101,7 +101,7 @@
     "overrides": {
       "@babel/helper-compilation-targets>browserslist": "4.28.7",
       "@eslint/config-array>minimatch": "3.1.4",
-      "@eslint/eslintrc>js-yaml": "4.3.2",
+      "@eslint/eslintrc>js-yaml": "4.3.3",
       "@eslint/eslintrc>minimatch": "3.1.4",
       "@expo/cli>compression": "1.8.2",
       "@expo/cli>minimatch": "9.0.7",
@@ -117,7 +117,7 @@
       "@expo/metro-config>postcss": "8.5.18",
       "@expo/plist>@xmldom/xmldom": "0.8.15",
       "@expo/spawn-async>cross-spawn": "7.1.1",
-      "@expo/xcpretty>js-yaml": "4.3.2",
+      "@expo/xcpretty>js-yaml": "4.3.3",
       "@istanbuljs/load-nyc-config>js-yaml": "3.15.3",
       "@react-native/dev-middleware>ws": "6.2.9",
       "@rollup/plugin-commonjs>picomatch": "4.0.4",
